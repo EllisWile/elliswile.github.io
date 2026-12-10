@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Combat &amp; Core System Design — game design case study by Ellis Wile.">
+  <meta name="theme-color" content="#111311">
+  <title>Core System Design — Ellis Wile</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-study.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="wordmark" href="../index.html">ELLIS WILE<span class="wordmark-dot">.</span></a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#approach">Approach</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+
+      <a class="header-cta" href="mailto:elliswile.business@outlook.com">
+        Get in touch <span aria-hidden="true">↗</span>
+      </a>
+
+      <details class="mobile-nav">
+        <summary aria-label="Open navigation">
+          <span></span>
+          <span></span>
+        </summary>
+        <nav class="nav-links" aria-label="Mobile navigation">
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#approach">Approach</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" class="case-page">
+    <div class="section-shell case-hero">
+      <a class="back-link" href="../index.html#work">← Back to selected work</a>
+      <p class="eyebrow">CASE STUDY / 01 · Gameplay systems</p>
+      <h1>Combat &amp; Core System Design</h1>
+      <p class="case-deck">Building a real-time combat loop around slaughtering abominations and shopping under pressure.</p>
+
+      <div class="case-meta">
+        <div>
+          <span>Project</span>
+          <strong>Blood Welkin</strong>
+        </div>
+        <div>
+          <span>Role</span>
+          <strong>Solo developer — game design, systems, programming</strong>
+        </div>
+        <div>
+          <span>Focus</span>
+          <strong>Combat / systems</strong>
+        </div>
+        <div>
+          <span>Tools</span>
+          <strong>Godot, GDScript</strong>
+        </div>
+      </div>
+
+      <figure class="case-hero-image">
+        <img src="../assets/combat_01.jpg" alt="Gameplay screenshot for Combat System Design">
+      </figure>
+
+      <div class="case-content">
+        <section class="case-section">
+          <div class="case-section-label">01 / Context</div>
+          <div class="case-section-body">
+            <h2>The design problem</h2>
+            <p>Shooting enemies is immediately intuitive—every FPS player knows how to pull a trigger. The real friction in <em>Blood Welkin</em> came from asking players to navigate an upgrade store in the middle of an active horde without breaking combat flow.</p>
+            <div class="callout">
+              <small>Design question:</small>
+              <p>How do I make <strong>real-time shopping</strong> feel tense and rewarding without causing <strong>menu confusion or cheap deaths</strong>?</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <div class="case-section-label">02 / Intent</div>
+          <div class="case-section-body">
+            <h2>The experience I wanted to create</h2>
+            <p>I pulled inspiration from MOBAs like <em>Dota 2</em> and <em>Deadlock</em>. Buying items during the laning phase is nerve-wracking at first, but once you learn the shop, quick-buying under pressure becomes a genuine skill expression. I wanted to translate that exact tension into a 3D horde-survival roguelite.</p>
+            <ul>
+              <li><strong>Make</strong> menu navigation readable enough to learn under fire</li>
+              <li><strong>Tie</strong> combat aggression directly to upgrade timing and map positioning</li>
+              <li><strong>Turn</strong> shopping from a pacing speed bump into a high-stakes skill</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <div class="case-section-label">03 / System</div>
+          <div class="case-section-body">
+            <h2>How the mechanics work together</h2>
+            <figure class="media-block">
+              <img src="../assets/core_loop.jpg" alt="Combat system diagram">
+            </figure>
+            <p>Enemies spawn endlessly, similar to <em>Vampire Survivors</em>. Rather than auto-leveling when collecting dropped currency, players have to physically route to stores scattered around the map to spend it—turning every upgrade into a positioning and timing decision.</p>
+
+            <div class="decision-list">
+              <div class="decision">
+                <span>01</span>
+                <div>
+                  <h3>Physical Stores Instead of Auto-Leveling</h3>
+                  <p>Automatic level-ups are standard in the genre, but physical shops introduce a risk-reward loop: do I cash in now while the horde is closing in, or hold out to farm more currency for a bigger power spike?</p>
+                </div>
+              </div>
+
+              <div class="decision">
+                <span>02</span>
+                <div>
+                  <h3>No Pause While Shopping</h3>
+                  <p>Keeping the game live while the shop is open recreates that MOBA split-second pressure—forcing players to weigh immediate survival (Item A) against long-term scaling (Item B) while kiting threats.</p>
+                </div>
+              </div>
+
+              <div class="decision">
+                <span>03</span>
+                <div>
+                  <h3>Rewarding Shop Mastery</h3>
+                  <p>A consistent, unpaused buy menu rewards run-to-run knowledge. As players memorize item effects and placements, they spend less time reading and more time executing builds mid-fight.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <div class="case-section-label">04 / Decisions</div>
+          <div class="case-section-body">
+            <h2>Why I made these choices</h2>
+            <p>Breaking genre conventions always comes with onboarding friction. I weighed standard auto-leveling against in-world shops to make sure the extra complexity actually served the core loop.</p>
+            <div class="reflection-grid">
+              <div class="reflection-card">
+                <h3>A: Standard Auto-Leveling</h3>
+                <p>Zero onboarding friction—players already know it. Works well with randomized item pools, but removes spatial risk and limits deliberate build planning.</p>
+              </div>
+              <div class="reflection-card">
+                <h3>B: In-World Shops (Chosen)</h3>
+                <p>Higher learning curve for new players and sacrifices item randomness, but dramatically increases player agency, map routing decisions, and long-term mastery.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <div class="case-section-label">05 / Iteration</div>
+          <div class="case-section-body">
+            <h2>What changed during development</h2>
+            <p>Early builds randomized the shop's inventory on every visit, borrowing from <em>Vampire Survivors</em>. In practice, this clashed hard with the unpaused menu: players didn't have time to parse unfamiliar item descriptions while dodging a horde. I scrapped the randomness and rebuilt the store with a static, categorized layout—just like <em>Dota 2</em> and <em>Deadlock</em>. Once every item had a permanent home, players could build muscle memory and plan synergies ahead of time.</p>
+            <div class="media-grid">
+              <figure>
+                <img src="../assets/old_shop.jpg" alt="Earlier shop iteration">
+                <figcaption>Before — Randomized inventory forced players to stop and read mid-combat.</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/final_shop.jpg" alt="Updated shop iteration">
+                <figcaption>After — Fixed layout split into 3 categories, enabling fast muscle memory and build planning.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <div class="case-section-label">06 / Outcome</div>
+          <div class="case-section-body">
+            <h2>What I learned</h2>
+            <p>Randomness is a roguelite staple, but combining RNG with real-time pressure backfired. Instead of encouraging creative adaptation, it pushed players into panic-buying whatever was closest just to close the menu. Giving players a predictable shop actually restored the strategic build-crafting I wanted in the first place.</p>
+            <div class="callout">
+              <small>Reflection</small>
+              <p>Even a mechanic I love—like roguelite RNG—has to go if it fights the core tension of the game.</p>
+            </div>
+            <figure class="media-block">
+              <video controls poster="../assets/battle.jpg">
+                <source src="../assets/video.webm" type="video/webm">
+                Your browser does not support video.
+              </video>
+            </figure>
+          </div>
+        </section>
+
+        <nav class="case-next" aria-label="Case study navigation">
+          <span></span>
+          <a href="diegetic_design.html">
+            <span>Next case study</span>
+            Diegetic design ↗
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-shell footer-inner">
+      <a class="wordmark" href="../index.html">ELLIS WILE<span class="wordmark-dot">.</span></a>
+      <span>Designed &amp; built by Ellis Wile · 2026</span>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

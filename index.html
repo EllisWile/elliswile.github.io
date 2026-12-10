@@ -1,78 +1,293 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ellis Wile - Game Designer</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ellis Wile — Game designer portfolio covering gameplay systems, player experience, and design process.">
+  <meta name="theme-color" content="#111213">
+  <title>Ellis Wile — Game Designer</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Ellis Wile</h1>
-            <p>Game Designer | Toronto, ON</p>
-            <p><a href="https://ellisw.itch.io/">Itch.io </a><a href="https://www.linkedin.com/in/ellis-wile-game-developer/">LinkedIn </a><a href="mailto:elliswile.business@outlook.com">Email</a></p>
-			
-			<h3><a href="writing.html">Writing - Blood Welkin Journal Entries</a></h3>
-        </header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-        <main>
-            <h2>Case Study: <a href="https://store.steampowered.com/app/3920990/Blood_Welkin/">BLOOD WELKIN</a> (Godot)</h2>
-			<img src="assets/battle.gif" alt="Gameplay of BLOOD WELKIN.">
-            <p><strong>The Problem:</strong> The enemy horde needed to feel like a horde, not just 15-20 entities on screen at any given time. I needed 65+ enemies on screen with their own collisions without tanking Godot’s performance.</p>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="wordmark" href="#top" aria-label="Home">ELLIS WILE<span class="wordmark-dot">.</span></a>
 
-            <p><strong>The Solution:</strong> I'm breaking this section up into two sub-categories. <strong>Architectural & Algorithmic Optimizations:</strong> big changes that have an immediate effect on gameplay, and <strong>Engine & Memory Optimizations:</strong> small changes that, alone, are small, but with many of them running results in meaningful changes. Read about them below:</p>
-			<br>
-			<h3>Architectural & Algorithmic Optimizations: </h3>
-			<p><strong>1- Boids: </strong> I reworked a popular boid-style collision system to work on a smaller, lighter scale. I have the in-game world divided into a grid of small square “cells.” Each enemy assigns itself to the cell it is inside, and only calculates its separation collisions with up to 3 other enemies inside the same cell. That way I can have a large number of enemies on screen at once, but the number of collision detections is incredibly minor compared to the entity count.</p>
-			<figure>
-				<img src="assets/multithread_2.jpg" alt="Code snippet of the boid calculation.">
-				<figcaption>My lightweight boid function. The enemy calculates its cell and a 3x3 square of cells around it. It checks the cell for others (minus itself) and if other enemies are within a 1.5 meter radius, gently push them away. If there are more than 3 close enemies, stop calculating.</figcaption>
-			</figure>
-			<br>
-			<p><strong>2- Multithreading:</strong>  I multithread the separation calculations, so the main thread can run all the other in-game logic, while I use the other thread to only calculate enemy separation collisions and velocity.</p>
-			<figure>
-				<img src="assets/multithread_1.jpg" alt="Code snippet of assigning a the calculate separation task to another thread.">
-				<figcaption>Assigning a new task that calculates enemy separation (<code>_calculate_boids</code>, the function explained above) to a different thread than the main thread.</figcaption>
-			</figure>
-			<br>
-			<h3>Engine & Memory Optimizations: </h3>
-			<p><strong>1- Aggressive Layer Masking: </strong> Since there are a lot of entities running at once, I needed to reduce the amount of costly String comprising as possible. An in-game money drop needs to detect collision so it knows if the player picked it up, but if it's on the same collision layer as enemies, it will be making String comparison checks every time an enemy enters its collision. Times that by the amount of money drops and enemies on screen, and that amounts to an overwhelming amount of slow, String checks.</p>
-			<figure>
-				<img src="assets/enemy_layer_2.jpg" alt="Image showing the changing of the enemy scene's layers/masks in code depending on what the enemy spawned as.">
-				<figcaption>Reassigning layers/masks in code depending on the type of enemy spawned. Enemies are pooled and level-up over time, so changing each scene's layers/masks on the fly is a must.</figcaption>
-			</figure>
-			<br>
-			<p><strong>2- Object Pooling:</strong> This is incredibly useful for optimization since during gameplay, there are many scenes/nodes appearing and disappearing rapidly. With pooling, I don't need to constantly instantiate and destroy them. Godot claims it doesn't have garbage collection, but I found BLOOD WELKIN runs better when scenes and particles are pre-warmed and reused. I use a similar yet more advanced technique with enemies, explained in section 6.</p>
-			<figure>
-				<img src="assets/pooling.jpg" alt="Snippet of code with an in-game example of pooling bullets.">
-				<figcaption>Iterating through every bullet loaded into memory and checking if it's currently being fired. If every bullet pooled is active, create another bullet and add it to the pool.</figcaption>
-			</figure>
-			<br>
-			<p><strong>3- Linear Pathfinding:</strong> While using a navmesh system would make the enemies feel smarter, it comes at a cost of performance. Enemies will only partially pathfind in BLOOD WELKIN. Each one has a "wall feeler" that will detect a wall in front of it and attempt to walk around it (explained in section 5). This does mean they will sometimes get stuck on world geometry. However, the main gameplay loop is killing enemies, so enemies seldom survive long enough to get stuck.</p>
-			<br>
-			<p><strong>4- Pre-baking and Simplifying Animations:</strong> I used mixamo for enemy animations, but those come with a lot of keyframes, smoothing, etc. which can be a burden on the game's performance. I circumvented that by reducing animation keyframes and smoothing as well as pre-baking animations. While this results in the animations looking choppy (i.e less smooth), I believe that is a good compromise, as choppy animations lends itself to the game's overall aesthetic.</p>
-			<figure>
-				<img src="assets/anim_gif.gif" title="GIF showing enemy animations. Removing decimal points on position and rotation axies reduces load and adds the choppy-ness">
-				<figcaption>See the choppy way the legs and arms move, especially during the 'walk' animation? This is on purpose. To the right of the animation keyframes (the white upside down U shaped icons), you can see I use 'nearest' interpolation to reduce the amount of tiny movements in the animation. </figcaption>
-			</figure>
-			<br>
-			<p><strong>5- Reducing Checks:</strong>  I run enemy checks every 30 frames. This takes tons of weight off the CPU with minimal effect on player perception and gameplay.</p>
-			<figure>
-				<img src="assets/check_2.jpg" alt="Code snippet of the code that only runs every (x) amount of frames.">
-				<figcaption>Every frame the <code>_update_timer</code> variable reduces by 1. Once it's less than or equal to 0, re-assign itself the number of the <code>_update_freq</code> (in this case, 30). So every 30 frames the game runs the following logic: If I am moving and I'm not a ghost enemy: Look in the direction I'm walking. If I am touching a wall, slightly change my trajectory. After that, set my speed and walk towards what I am looking at.</figcaption>
-			</figure>
-			<br>
-			<p><strong>6- Pooling and Reusing Enemies:</strong> Since the player is constantly killing enemies, enemies need to be constantly coming at the player. I knew from the start I wanted BLOOD WELKIN to be a “survivors” type game and those games don’t have set waves, rather an endless horde constantly accosts the player. To achieve this, I have a timer on the main GameManager Node which counts down to 0, when it reaches 0 it adds more enemies to the pool. When an enemy is killed, it instantly teleports to one of the many spawn points outside the world bounds and begins walking again. Every time the player kills a boss, it signals to every enemy that upon their next revive, to “level-up.” This makes the enemies harder to kill and faster by a slight margin, and it also adds a small chance for the enemy’s 3D model to distort. Enemies also have a chance to spawn as a ghost upon every revive. They do not need to walk around buildings as they can just coax their way through them and they take less damage unless the player buys a special item in the shop.</p>
-			<figure>
-				<img src="assets/revive.jpg" alt="2 code snippets of the code controlling enemy revives and level-ups">
-				<figcaption><strong>fig.1:</strong> Level-Up function. Finding the target level that this enemy levels-up to, removing the old model and checking to see if it will revive as a ghost enemy. <strong>fig.2:</strong> the revive function. Stopping processes to save memory, essentially "removing" the enemy without actually removing it from the game/memory. Wiping it's slate and re-rolling random numbers before levelling-up, becoming visible and entering the game again.</figcaption>
-			</figure>
-			<br>
-			<br>
-			<script data-goatcounter="https://ellisw.goatcounter.com/count"
-					async src="//gc.zgo.at/count.js"></script>
-        </main>
+      <details class="mobile-nav">
+        <summary aria-label="Open navigation">
+          <span></span>
+          <span></span>
+        </summary>
+        <nav class="nav-links" aria-label="Mobile navigation">
+          <a href="#work">Work</a>
+          <a href="#approach">Approach</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </details>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#approach">Approach</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="header-cta" href="mailto:elliswile.business@outlook.com">
+        Get in touch <span aria-hidden="true">↗</span>
+      </a>
     </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> Independent game developer · Open to opportunities</p>
+        <h1>I design systems<br>that make players <span class="hilite">think</span>.</h1>
+        <p class="hero-intro">
+          I'm Ellis Wile, a game designer and solo developer focused on memorable interactive experiences, grounded storytelling, and above all else: <strong>FUN.</strong>
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="resume.pdf" target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <span class="meta-label">Focus</span>
+            <span>Gameplay · Systems · UX</span>
+          </div>
+          <div>
+            <span class="meta-label">Experience</span>
+            <span>Solo development · Shipped on Steam</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <img src="assets/battle.gif" alt="Gameplay clip of Blood Welkin combat">
+        <div class="image-note">
+          <span>01 / FEATURED PROJECT</span>
+          <span><a href="https://store.steampowered.com/app/3920990/Blood_Welkin/" target="_blank" rel="noopener noreferrer">BLOOD WELKIN</a></span>
+        </div>
+      </div>
+
+      <div class="hero-bottomline">
+        <span>PORTFOLIO / 2026</span>
+        <span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span>
+      </div>
+    </section>
+
+    <section class="work-section section-shell section-pad" id="work">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / Selected work</p>
+          <h2>Design in <span class="hilite">practice.</span></h2>
+        </div>
+        <p class="section-aside">A closer look at the decisions behind the mechanics—what I wanted players to feel, how I approached the problem, and what changed through iteration.</p>
+      </div>
+
+      <article class="featured-project">
+        <div class="featured-image">
+          <img src="assets/gameplay_01.jpg" alt="Gameplay screenshot of Blood Welkin">
+          <span class="image-tag">SOLO-DEVELOPED · SHIPPED ON STEAM</span>
+        </div>
+        <div class="featured-info">
+          <p class="eyebrow">Featured project / 01</p>
+          <h3>BLOOD WELKIN</h3>
+          <p class="project-lede">An FPS horde-survival roguelite about slaughtering abominations and uncovering a disturbing alt-history story. <span class="hilite">Designed</span>, <span class="hilite">developed</span>, and <span class="hilite">shipped independently.</span></p>
+          <div class="project-facts">
+            <div>
+              <span>Role</span>
+              <strong>Solo developer — game design, systems, programming</strong>
+            </div>
+            <div>
+              <span>Core loop</span>
+              <strong>Kill enemies, buy upgrades under pressure, survive the horde</strong>
+            </div>
+            <div>
+              <span>Tools</span>
+              <strong>Godot, Blender, Photoshop</strong>
+            </div>
+          </div>
+          <a class="arrow-link" href="projects/game-overview.html">Explore the game <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <div class="case-grid">
+        <article class="case-card">
+          <a class="case-image" href="projects/combat-design.html">
+            <img src="assets/combat_01.jpg" alt="Combat gameplay screenshot from Blood Welkin">
+            <span class="case-number">CASE STUDY / 01</span>
+          </a>
+          <div class="case-copy">
+            <p class="eyebrow">Gameplay systems</p>
+            <h3><a href="projects/combat-design.html">Core System Design</a></h3>
+            <p>Designing an unpaused, real-time upgrade shop that turns buying items into a high-stakes combat skill.</p>
+            <a class="arrow-link" href="projects/combat-design.html">Read case study <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <a class="case-image" href="projects/diegetic_design.html">
+            <img src="assets/hub.jpg" alt="Screenshot of the hub area in Blood Welkin">
+            <span class="case-number">CASE STUDY / 02</span>
+          </a>
+          <div class="case-copy">
+            <p class="eyebrow">Diegetic design &amp; immersion</p>
+            <h3><a href="projects/progression-design.html">Diegetic Game Design</a></h3>
+            <p>Using grounded, in-world mechanics to naturally shape player behavior without relying on heavy UI.</p>
+            <a class="arrow-link" href="projects/progression-design.html">Read case study <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <a class="case-image" href="projects/worldbuilding.html">
+            <img src="assets/crazy.jpg" alt="Screenshot of sanity effects in Blood Welkin">
+            <span class="case-number">CASE STUDY / 03</span>
+          </a>
+          <div class="case-copy">
+            <p class="eyebrow">Worldbuilding &amp; sanity</p>
+            <h3><a href="projects/worldbuilding.html">Worldbuilding</a></h3>
+            <p>Crafting environmental cues and sanity mechanics that make players double-take and question what they saw.</p>
+            <a class="arrow-link" href="projects/worldbuilding.html">Read case study <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="approach-section section-pad" id="approach">
+      <div class="section-shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / Design approach</p>
+            <h2>Start with the<br><span class="hilite">player experience.</span></h2>
+          </div>
+          <p class="section-aside">Every system starts with clear intent. A mechanic isn't the end goal—it's a tool for creating a specific decision, tension, or moment for the player.</p>
+        </div>
+
+        <div class="approach-grid">
+          <article class="approach-item">
+            <span class="approach-index">A — 01</span>
+            <h3>Define the experience</h3>
+            <p>What should the player feel, read, or risk? I start by pinning down the exact moment a feature needs to create.</p>
+          </article>
+          <article class="approach-item">
+            <span class="approach-index">A — 02</span>
+            <h3>Design the system</h3>
+            <p>I translate that intent into concrete rules, feedback loops, and constraints that can be tested in-engine.</p>
+          </article>
+          <article class="approach-item">
+            <span class="approach-index">A — 03</span>
+            <h3>Test and iterate</h3>
+            <p>I watch where the experience lands—and where it breaks—then cut or reshape mechanics based on playtest evidence.</p>
+          </article>
+          <article class="approach-item">
+            <span class="approach-index">A — 04</span>
+            <h3>Bring it to life</h3>
+            <p>My engineering background lets me prototype quickly, ship production code, and speak the same language as programmers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section section-shell section-pad">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">03 / How I work</p>
+          <h2>Show the <span class="hilite">thinking.</span></h2>
+        </div>
+        <p class="section-aside">A strong breakdown makes the path from problem to solution visible. My case studies focus on the trade-offs and reasoning—not just the finished feature.</p>
+      </div>
+
+      <div class="process-layout">
+        <div class="process-visual">
+          <img src="assets/flow_chart.jpg" alt="Annotated gameplay loop diagram for enemy death and reviving">
+          <span class="visual-caption">Gameplay loop of enemy death and reviving.</span>
+        </div>
+
+        <div class="process-steps">
+          <div>
+            <span>01</span>
+            <div>
+              <h3>The problem</h3>
+              <p>What wasn't working, or what tension did I want to introduce?</p>
+            </div>
+          </div>
+          <div>
+            <span>02</span>
+            <div>
+              <h3>The reasoning</h3>
+              <p>What alternatives did I weigh, and why did this direction win?</p>
+            </div>
+          </div>
+          <div>
+            <span>03</span>
+            <div>
+              <h3>The iteration</h3>
+              <p>What broke in playtesting, and how did the system evolve?</p>
+            </div>
+          </div>
+          <div>
+            <span>04</span>
+            <div>
+              <h3>The outcome</h3>
+              <p>What improved for the player, and what lessons carry forward?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section section-pad" id="about">
+      <div class="section-shell about-layout">
+        <div>
+          <p class="eyebrow">04 / About</p>
+          <h2>Designer mindset.<br><span class="hilite">Builder's toolkit.</span></h2>
+        </div>
+
+        <div class="about-copy">
+          <p class="about-lede">I'm Ellis Wile, an independent game developer focused on cohesive, high-agency player experiences.</p>
+          <p>I took <em>Blood Welkin</em> from a blank Godot project to a full release on Steam. Owning both design and implementation taught me how to balance player feel against real technical constraints.</p>
+          <p>Now I'm looking to bring that systems-first, builder mindset to a collaborative studio team—contributing directly to design while learning from other disciplines.</p>
+
+          <div class="skills-block">
+            <span class="meta-label">DESIGN</span>
+            <p>Gameplay systems · Combat design · Worldbuilding · Level design · Player UX</p>
+            <span class="meta-label">IMPLEMENTATION &amp; TOOLS</span>
+            <p>Godot, Unity · GDScript, C# · Git</p>
+          </div>
+
+          <a class="text-link" href="resume.pdf" target="_blank" rel="noopener noreferrer">Read my résumé <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-shell section-pad" id="contact">
+      <p class="eyebrow">05 / Contact</p>
+      <h2>Let's make something<br><span class="hilite">players remember.</span></h2>
+      <p>Open to game design roles and conversations with teams making bold, thoughtful games.</p>
+      <a class="button button-primary" href="mailto:elliswile.business@outlook.com">
+        elliswile.business@outlook.com <span aria-hidden="true">↗</span>
+      </a>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/ellis-wile-game-developer/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://store.steampowered.com/app/3920990/Blood_Welkin/" target="_blank" rel="noopener noreferrer">Blood Welkin <span aria-hidden="true">↗</span></a>
+        <a href="resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-shell footer-inner">
+      <a class="wordmark" href="#top">ELLIS WILE<span class="wordmark-dot">.</span></a>
+      <span>Designed &amp; built by Ellis Wile · 2026</span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  
+	<script data-goatcounter="https://ellisw.goatcounter.com/count"
+			async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

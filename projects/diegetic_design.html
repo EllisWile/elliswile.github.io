@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Diegetic Design — game design case study by Ellis Wile.">
+  <meta name="theme-color" content="#111311">
+  <title>Diegetic Design — Ellis Wile</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-study.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="wordmark" href="../index.html">ELLIS WILE<span class="wordmark-dot">.</span></a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#approach">Approach</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+
+      <a class="header-cta" href="mailto:elliswile.business@outlook.com">
+        Get in touch <span aria-hidden="true">↗</span>
+      </a>
+
+      <details class="mobile-nav">
+        <summary aria-label="Open navigation">
+          <span></span>
+          <span></span>
+        </summary>
+        <nav class="nav-links" aria-label="Mobile navigation">
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#approach">Approach</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" class="case-page">
+    <div class="section-shell case-hero">
+      <a class="back-link" href="../index.html#work">← Back to selected work</a>
+      <p class="eyebrow">CASE STUDY / 02 · Diegetic Game Design</p>
+      <h1>Diegetic Design</h1>
+      <p class="case-deck">Building systems that are lore-friendly and immersive.</p>
+
+      <div class="case-meta">
+        <div>
+          <span>Project</span>
+          <strong>Blood Welkin</strong>
+        </div>
+        <div>
+          <span>Role</span>
+          <strong>Solo developer — game design, systems, programming</strong>
+        </div>
+        <div>
+          <span>Focus</span>
+          <strong>Immersion / design</strong>
+        </div>
+        <div>
+          <span>Tools</span>
+          <strong>Godot, Blender, Photoshop</strong>
+        </div>
+      </div>
+
+      <figure class="case-hero-image">
+        <img src="../assets/hub.jpg" alt="Gameplay screenshot for diegetic design">
+      </figure>
+
+      <div class="case-content">
+        <section class="case-section">
+          <div class="case-section-label">01 / Context</div>
+          <div class="case-section-body">
+            <h2>Immersion in an arcade shooter?</h2>
+            <p>Yes. I knew from the start of development that I wanted the game to be immersive and diegetic. <strong>Start screens are antiquated.</strong></p>
+            <div class="callout">
+              <small>Design question</small>
+              <p>How can diegetic systems create <strong>immersion</strong> without sacrificing <strong>speed or arcade responsiveness</strong>?</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <div class="case-section-label">02 / Intent</div>
+          <div class="case-section-body">
+            <h2>What the world should communicate</h2>
+            <p>The world of <em>Blood Welkin</em> is a desolate one—seen through the eyes of a war veteran who has lost everything. I wanted players to feel that, so I placed menus inside the physical hub area before the player starts a run.</p>
+            <ul>
+              <li><strong>Replace</strong> traditional menus with in-world interactable objects</li>
+              <li><strong>Guide</strong> player behavior naturally through level design and subtle cues</li>
+              <li><strong>Reinforce</strong> tone and lore through in-game events based on player progression</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <div class="case-section-label">03 / System</div>
+          <div class="case-section-body">
+            <h2>How diegetic mechanics work in play</h2>
+            <figure class="media-block">
+              <img src="../assets/hub_topdown.jpg" alt="Top-down view of the hub house">
+              <figcaption>Top-down screenshot of the hub house.</figcaption>
+            </figure>
+            <p>The game starts cinematically—with the player inside the hub house facing a window with the game's title floating outside. Once the player moves, the title slowly fades out. The player is already inside the hub. Menus are accessed through in-world interactables, like books or a weapon rack.</p>
+
+            <div class="decision-list">
+              <div class="decision">
+                <span>01</span>
+                <div>
+                  <h3>The house &amp; starting a run</h3>
+                  <p>To start a run, the player must physically choose a weapon from the weapon rack and interact with the house's door.</p>
+                </div>
+              </div>
+
+              <div class="decision">
+                <span>02</span>
+                <div>
+                  <h3>Environmental cues</h3>
+                  <p>Lighting is strategically placed in the hub to signpost what is interactable.</p>
+                </div>
+              </div>
+
+              <div class="decision">
+                <span>03</span>
+                <div>
+                  <h3>In-world feedback</h3>
+                  <p>As the player makes progress from killing enemies and bosses per run, aspects of the house change—apparitions appear outside the window, mad scribbles cover the walls, and flies infest the house.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <div class="case-section-label">04 / Decisions</div>
+          <div class="case-section-body">
+            <h2>Balancing immersion and usability</h2>
+            <p>Immersion is great most of the time, but there can be drawbacks with readability and player agency.</p>
+            <div class="reflection-grid">
+              <div class="reflection-card">
+                <h3>Traditional UI vs. Diegetic Space</h3>
+                <p>I chose an in-world approach over a standard menu or HUD because it was more interesting for myself as a game designer. It's a game design puzzle that I love figuring out.</p>
+              </div>
+              <div class="reflection-card">
+                <h3>Not 100% diegetic the whole time</h3>
+                <p>I slightly break the 100% diegetic rule by adding floating markers to objects on first load or when the contents of an object are updated, like the journal or boss codex. Most gameplay outside of the hub is standard fare. Saving and settings are accessed through a standard menu, too.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <div class="case-section-label">05 / Iteration</div>
+          <div class="case-section-body">
+            <h2>Refining readability in the hub</h2>
+            <p>At first, players had a hard time finding all the interactable objects in the hub. I fixed this by adding lighting and decorations to draw the player's attention.</p>
+            <div class="media-grid">
+              <figure>
+                <img src="../assets/hub_lights_off.png" alt="Hub house with no lights">
+                <figcaption>No lights — no visual cues.</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/hub_lights.png" alt="Hub house with strategic lighting added">
+                <figcaption>Clear visual cues that draw the eye.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <div class="case-section-label">06 / Outcome</div>
+          <div class="case-section-body">
+            <h2>Results and reflection</h2>
+            <p>Once I implemented the hub, it was an instant hit. I immediately got feedback from many players claiming they loved it.</p>
+            <div class="callout">
+              <small>Reflection</small>
+              <p>I find diegetic design and immersion to be one of the most fun and interesting aspects of game design to explore. Combined with level design, it was the most satisfying part of developing <em>Blood Welkin</em>. I would love to explore more aspects of that design in the future.</p>
+            </div>
+          </div>
+        </section>
+
+        <nav class="case-next" aria-label="Case study navigation">
+          <a href="combat-design.html">
+            <span>Previous</span>
+            Core design <span aria-hidden="true">↗</span>
+          </a>
+          <a href="worldbuilding.html">
+            <span>Next case study</span>
+            Worldbuilding <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-shell footer-inner">
+      <a class="wordmark" href="../index.html">ELLIS WILE<span class="wordmark-dot">.</span></a>
+      <span>Designed &amp; built by Ellis Wile · 2026</span>
+      <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
